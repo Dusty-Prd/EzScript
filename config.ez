@@ -1,0 +1,3 @@
+# EzScript project configuration example
+set project_name to "My EzScript Project"
+set version to "1.0.0"

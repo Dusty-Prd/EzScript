@@ -2,73 +2,147 @@
 
 **Code without complexity.**
 
-EzScript is an easy-to-learn, beginner-friendly programming language that allows you to create websites, software, plugins, and much more using simple, readable English-like syntax.
+EzScript is a small, beginner-friendly interpreted programming language with readable, English-like syntax. Source files use the `.ez` extension.
 
-## ✨ Features
+> EzScript 1.0.0 is the first complete foundation release. It is a general-purpose scripting language foundation, not yet a replacement for Python, JavaScript, or a full web framework.
 
-- **Easy Syntax** – Write code using simple English-like commands.
-- **Beginner Friendly** – Designed to make programming accessible to everyone.
-- **Web Development** – Build your own websites.
-- **Software Development** – Create your own applications and tools.
-- **Plugin Development** – Build plugins and extensions.
-- **Flexible** – Use EzScript for anything, from small experiments to larger projects.
+## Requirements
 
-## 💻 Example
+- Python 3.10 or newer
+- Windows, macOS, or Linux
+- No third-party runtime dependencies
 
-```ez
-# My first EzScript program
+## Run
 
-text "Hello, World!"
-
-set name to "Developer"
-
-text "Welcome to EzScript!"
-
-if name is "Developer":
-    text "You are ready to code!"
+```powershell
+python main.py examples/hello.ez
 ```
 
-## 🎯 What can you build?
+Start the interactive shell:
 
-| Project | Description |
-|---|---|
-| Websites | Create your own websites |
-| Software | Build desktop applications |
-| Plugins | Develop custom extensions |
-| Scripts | Automate tasks |
-| Experiments | Learn and have fun coding |
+```powershell
+python main.py --repl
+```
 
-## 📁 File Extensions
+Check syntax:
 
-| Extension | Purpose |
-|---|---|
-| `.ez` | EzScript source files |
-| `.ezproj` | EzScript projects |
-| `.ezweb` | Website projects |
-| `.ezplugin` | Plugin projects |
+```powershell
+python main.py --check examples/hello.ez
+```
 
-## 🚀 Getting Started
+Format a source file:
 
-EzScript is currently under development.
+```powershell
+python main.py --format examples/hello.ez
+```
 
-Installation instructions and documentation will be available as the language develops.
+## Language basics
 
-## 🛠️ Development
+### Output and variables
 
-EzScript is an open-source project. Contributions, ideas, bug reports, and suggestions are welcome!
+```ez
+text "Hello, world!"
+set player to "Alex"
+set score to 100
+text player
+text score + 25
+```
 
-## 📜 License
+### Input
 
-EzScript is licensed under the MIT License.
+```ez
+ask "What is your name?" and save as name
+text "Hello, " + name
+```
 
-See the [LICENSE](LICENSE) file for details.
+### Conditions
 
----
+```ez
+if score is greater than 50:
+    text "You passed!"
+else:
+    text "Try again!"
+```
 
-<p align="center">
-  **EzScript**
-  <br>
-  Code without complexity.
-  <br>
-  Made for everyone.
-</p>
+Supported comparisons: `is`, `is not`, `is greater than`, `is less than`, `is equal to`, `>`, `<`, `>=`, `<=`.
+
+### Loops
+
+```ez
+repeat 3 times:
+    text "Hello!"
+
+set count to 1
+while count is less than 4:
+    text count
+    set count to count + 1
+```
+
+### Functions
+
+```ez
+function greet(name):
+    text "Hello, " + name
+    return "done"
+
+set result to greet("EzScript")
+```
+
+### Lists and dictionaries
+
+```ez
+set games to ["BeamNG", "CS2", "Rocket League"]
+text games[0]
+append(games, "Geometry Dash")
+
+set player to {"name": "Alex", "score": 42}
+text player["name"]
+```
+
+### Modules
+
+Place `.ez` modules in the project's `libraries/` folder:
+
+```ez
+import math
+text square(5)
+```
+
+### Files
+
+File access is limited to the project folder:
+
+```ez
+write_file("notes.txt", "Hello from EzScript")
+text read_file("notes.txt")
+text exists("notes.txt")
+```
+
+## Built-in functions
+
+`length`, `upper`, `lower`, `str`, `number`, `integer`, `round`, `abs`, `min`, `max`, `sum`, `range`, `sqrt`, `floor`, `ceil`, `contains`, `append`, `remove`, `read_file`, `write_file`, `exists`, `json_parse`, `json_stringify`.
+
+## Project layout
+
+- `core/` — lexer, parser, syntax tree, runtime, environment and errors
+- `libraries/` — reusable EzScript modules
+- `tools/` — formatter and debugger helpers
+- `examples/` — runnable example programs
+- `tests/` — automated tests
+- `docs/` — language documentation
+
+## Tests
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+## Safety and limitations
+
+EzScript evaluates expressions through a restricted expression evaluator; it does not execute arbitrary Python statements. File functions are sandboxed to the project folder. Infinite loops and excessive recursion are limited.
+
+This 1.0 foundation supports variables, expressions, conditions, loops, functions, lists, dictionaries, input/output, project-local file operations, and `.ez` module imports. It does not currently include a browser engine, GUI toolkit, network stack, native compiler, or third-party package manager.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
