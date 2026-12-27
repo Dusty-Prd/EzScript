@@ -1,0 +1,3 @@
+# Example math library. Import with: import math
+function square(value):
+    return value * value
