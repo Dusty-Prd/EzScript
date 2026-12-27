@@ -1,0 +1,2 @@
+# File helpers are also available as built-ins:
+# read_file(path), write_file(path, content), exists(path)
