@@ -1,0 +1,4 @@
+set number to 1
+while number is less than 4:
+    text number
+    set number to number + 1

@@ -1,0 +1,6 @@
+function greet(name):
+    text "Hello, " + name + "!"
+    return "greeting complete"
+
+set result to greet("EzScript")
+text result

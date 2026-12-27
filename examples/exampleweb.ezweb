@@ -1,0 +1,12 @@
+website "My Website":
+
+    title "Welcome!"
+
+    page home:
+
+        heading "Hello World!"
+
+        text "This website was made with EzScript."
+
+        button "Click me":
+            text "You clicked the button!"

@@ -1,0 +1,6 @@
+set age to 21
+
+if age is greater than 18:
+    text "You are an adult!"
+else:
+    text "You are under 18!"

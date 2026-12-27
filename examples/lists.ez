@@ -1,0 +1,7 @@
+set games to ["BeamNG", "Rocket League", "CS2"]
+text "Game count:"
+text length(games)
+text "First game:"
+text games[0]
+append(games, "Geometry Dash")
+text games

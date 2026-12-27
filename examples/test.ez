@@ -1,0 +1,15 @@
+text "Welcome to EzScript!"
+ask "What is your name?" and save as name
+text "Hello!"
+text name
+
+set score to 100
+if score is greater than 50:
+    text "You passed!"
+else:
+    text "Try again!"
+
+text "Repeating test:"
+repeat 3 times:
+    text "EzScript is awesome!"
+text "All tests completed!"

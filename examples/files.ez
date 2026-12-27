@@ -1,0 +1,2 @@
+write_file("hello.txt", "Created by EzScript!")
+text read_file("hello.txt")
