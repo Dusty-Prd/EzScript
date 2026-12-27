@@ -1,0 +1,3 @@
+# Example collection helpers. Import with: import collections
+function first(items):
+    return items[0]
